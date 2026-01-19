@@ -1,0 +1,118 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: url('../assets/hero.jpg') no-repeat center center/cover;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100vw;
+}
+
+.hero-content {
+  z-index: 2;
+  max-width: 800px;
+  padding: 2rem;
+  color: white;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+
+}
+
+.hero-title {
+  font-size: 5rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  color: #e0e0e0;
+  letter-spacing: 1px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 1rem 2.5rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 400;
+}
+
+.btn-primary {
+  background-color: #d4af37; /* Gold accent color */
+  color: #0f0f0e; /* Dark text on gold background */
+}
+
+.btn-primary:hover {
+  background-color: #b8962e; /* Darker gold on hover */
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+.btn-primary a {
+  color: #0f0f0e;
+  text-decoration: none;
+}
+  .btn-secondary a {
+    color: white;
+    text-decoration: none;
+  }
+
+.btn-secondary {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #d4af37; /* Gold border */
+}
+
+.btn-secondary:hover {
+  background-color: rgba(212, 175, 55, 0.2);
+  transform: translateY(-3px);
+}
+
+/* Transparent navbar effect */
+.header-transparent {
+  background-color: transparent !important;
+  backdrop-filter: blur(10px);
+  background-color: rgba(15, 15, 14, 0.3);
+  box-shadow: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+    letter-spacing: 4px;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}

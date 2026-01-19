@@ -1,0 +1,63 @@
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #437954; /* Match the header color */
+  color: #0f0f0f; /* Match the text color */
+  z-index: 1001; /* Higher than other elements but below search popup */
+  padding: 8px 0;
+
+  transition: transform 0.3s ease-in-out;
+}
+
+.top-bar.visible {
+  transform: translateY(0);
+}
+
+.top-bar.hidden {
+  transform: translateY(-100%);
+}
+
+.top-bar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: flex-end; /* Align content to the right */
+}
+
+.contact-info {
+  display: flex;
+  gap: 20px;
+  font-size: 0.8rem;
+}
+
+.email-info,
+.phone-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-icon {
+  font-size: 0.9rem;
+  color: #d4af37; /* Match the accent/gold color */
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .top-bar-content {
+    padding: 0 1rem;
+  }
+  
+  .contact-info {
+    font-size: 0.7rem;
+    gap: 10px;
+  }
+  
+  .contact-icon {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,692 @@
+.collections-page {
+  background: linear-gradient(to bottom, #0f0f0e 0%, #1a1a1a 100%);
+  min-height: 100vh;
+  padding: 100px 20px 0px 20px;
+  color: #e0e0e0;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.collections-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.collections-title {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  margin-bottom: 20px;
+  color: #d4af37;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInDown 0.8s ease-out forwards;
+}
+
+.collections-subtitle {
+  font-size: 1.2rem;
+  color: #b3b0b0;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.8s ease-out 0.2s forwards;
+}
+
+.divider {
+  height: 2px;
+  width: 100px;
+  background: #d4af37;
+  margin: 0 auto;
+  opacity: 0;
+  transform: scaleX(0);
+  animation: scaleIn 0.6s ease-out 0.4s forwards;
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 2fr));
+  gap: 40px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 20px;
+  height: auto;
+}
+
+.watch-card {
+  background: rgba(30, 30, 30, 0.7);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideInUp 0.6s ease-out forwards;
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.watch-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.watch-image {
+  position: relative;
+  height: 250px;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.watch-placeholder {
+  font-size: 5rem;
+  opacity: 0.8;
+  animation: pulse 3s infinite;
+}
+
+.watch-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.watch-card:hover .watch-overlay {
+  opacity: 1;
+}
+
+.action-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: #d4af37;
+  color: #0f0f0e;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+.action-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(212, 175, 55, 0.5);
+}
+
+.wishlist-btn {
+  background: #ff6b6b;
+  color: white;
+}
+
+.watch-info {
+  padding: 25px;
+}
+
+.watch-collection {
+  color: #d4af37;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.watch-name {
+  font-size: 1.4rem;
+
+  color: white;
+}
+
+.watch-rating {
+  display: flex;
+  gap: 3px;
+	margin-bottom: 10px;
+	}
+
+.star-filled {
+  color: #d4af37;
+}
+
+.watch-description {
+  color: #b3b0b0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 0px;
+  min-height: 60px;
+}
+
+.watch-price {
+  font-size: 1.4rem;
+  color: #d4af37;
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 2px solid #d4af37;
+  color: #d4af37;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.add-to-cart-btn:hover {
+  background: #d4af37;
+  color: #0f0f0e;
+  transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.product-modal {
+  background: #1a1a1a;
+  border-radius: 15px;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh; 
+  overflow-y: auto;
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+ 
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #d4af37;
+  color: #0f0f0e;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+  transform: rotate(180deg);
+  background: #b8962e;
+}
+
+.modal-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 30px;
+ 
+}
+
+.modal-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  border-radius: 10px;
+  min-height: 400px;
+}
+
+.modal-watch-placeholder {
+  font-size: 8rem;
+  opacity: 0.9;
+  animation: pulse 3s infinite;
+}
+
+.modal-details h2 {
+  font-size: 2rem;
+  color: white;
+  margin: 15px 0;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+.modal-price {
+  font-size: 2.2rem;
+  color: #d4af37;
+  font-weight: 300;
+  margin: 15px 0;
+}
+
+.modal-rating {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 25px;
+}
+
+.modal-description {
+  color: #b3b0b0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.modal-collection {
+  color: #d4af37;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+  padding: 8px 15px;
+  border: 1px solid #d4af37;
+  display: inline-block;
+  border-radius: 20px;
+}
+
+.modal-add-to-cart {
+  width: 80%;
+  padding: 18px;
+  background: #d4af37;
+  border: none;
+  color: #0f0f0e;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 5px;
+  font-weight: 600;
+  margin-top: 100px;
+}
+
+.modal-add-to-cart:hover {
+  background: #b8962e;
+  transform: translateY(-3px);
+ 
+}
+
+/* Animations */
+@keyframes slideInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .collections-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 0 15px;
+  }
+  
+  .collections-title {
+    font-size: 2.5rem;
+    letter-spacing: 5px;
+  }
+  
+  .collections-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .watch-image {
+    height: 220px;
+  }
+  
+  .watch-placeholder {
+    font-size: 4.5rem;
+  }
+  
+  .watch-info {
+    padding: 22px;
+  }
+  
+  .watch-name {
+    font-size: 1.35rem;
+  }
+  
+  .modal-content {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  
+  .modal-watch-placeholder {
+    font-size: 6rem;
+  }
+  
+  .modal-details h2 {
+    font-size: 1.9rem;
+  }
+  
+  .modal-price {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .collections-page {
+    padding: 110px 15px 30px;
+  }
+  
+  .collections-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 2fr));
+    gap: 25px;
+    margin-left: 0;
+    padding: 0 10px;
+  }
+  
+  .collections-title {
+    font-size: 2rem;
+    letter-spacing: 3px;
+  }
+  
+  .collections-subtitle {
+    font-size: 1.1rem;
+    max-width: 100%;
+  }
+  
+  .watch-card {
+    max-width: 100%;
+  }
+  
+  .watch-image {
+    height: 200px;
+  }
+  
+  .watch-placeholder {
+    font-size: 4rem;
+  }
+  
+  .watch-info {
+    padding: 20px;
+  }
+  
+  .watch-name {
+    font-size: 1.3rem;
+  }
+  
+  .watch-description {
+    font-size: 0.9rem;
+    min-height: 45px;
+  }
+  
+  .product-modal {
+    z-index: 1000001;
+    top: 30px;
+    max-width: 95vw;
+    margin: 0 auto;
+  }
+  
+  .modal-content {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+    z-index: 1000001;
+  }
+  
+  .modal-image {
+    min-height: 300px;
+    padding: 20px;
+  }
+  
+  .modal-watch-placeholder {
+    font-size: 5rem;
+  }
+  
+  .modal-details h2 {
+    font-size: 1.8rem;
+  }
+  
+  .modal-description {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  
+  .modal-add-to-cart {
+    margin-top: 15px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .collections-page {
+    padding: 100px 10px 20px;
+  }
+  
+  .collections-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 2fr));
+    gap: 10px;
+    padding: 5px 0px;
+    margin-left: 0;
+  }
+  
+  .collections-title {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  
+  .collections-subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  
+  .watch-card {
+    margin: 0 auto;
+    max-width: 350px;
+  }
+  
+  .watch-image {
+    height: 220px;
+  }
+  
+  .watch-placeholder {
+    font-size: 4rem;
+  }
+  
+  .watch-info {
+    padding: 20px 15px;
+  }
+  
+  .watch-name {
+    font-size: 1.3rem;
+  }
+  
+  .watch-description {
+    font-size: 0.85rem;
+    min-height: 50px;
+  }
+  
+  .modal-content {
+    grid-template-columns: 1fr;
+    padding: 20px 15px;
+    gap: 20px;
+  }
+  
+  .modal-image {
+    min-height: 250px;
+    padding: 20px;
+  }
+  
+  .modal-watch-placeholder {
+    font-size: 4rem;
+  }
+  
+  .modal-details h2 {
+    font-size: 1.5rem;
+  }
+  
+  .modal-price {
+    font-size: 1.8rem;
+  }
+  
+  .modal-description {
+    font-size: 1rem;
+  }
+  
+  .modal-add-to-cart {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collections-page {
+    padding: 90px 8px 15px;
+  }
+  
+  .collections-title {
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+  }
+  
+  .collections-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .watch-card {
+    max-width: 100%;
+  }
+  
+  .watch-image {
+    height: 200px;
+  }
+  
+  .watch-placeholder {
+    font-size: 3.5rem;
+  }
+  
+  .watch-name {
+    font-size: 1.2rem;
+  }
+  
+  .watch-price {
+    font-size: 1.2rem;
+  }
+  
+  .watch-info {
+    padding: 15px 12px;
+  }
+  
+  .action-button {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .add-to-cart-btn {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+  
+  .modal-image {
+    min-height: 200px;
+  }
+  
+  .modal-watch-placeholder {
+    font-size: 3rem;
+  }
+  
+  .modal-details h2 {
+    font-size: 1.3rem;
+  }
+  
+  .modal-price {
+    font-size: 1.5rem;
+  }
+  
+  .modal-description {
+    font-size: 0.9rem;
+  }
+  
+  .modal-add-to-cart {
+    padding: 12px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .collections-title {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+  
+  .watch-image {
+    height: 180px;
+  }
+  
+  .watch-placeholder {
+    font-size: 3rem;
+  }
+  
+  .watch-info {
+    padding: 12px 10px;
+  }
+  
+  .watch-name {
+    font-size: 1.1rem;
+  }
+  
+  .modal-watch-placeholder {
+    font-size: 2.5rem;
+  }
+  
+  .modal-details h2 {
+    font-size: 1.2rem;
+  }
+}

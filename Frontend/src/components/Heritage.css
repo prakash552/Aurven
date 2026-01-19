@@ -1,0 +1,281 @@
+.heritage {
+  background: #0f0f0e;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  color: white;
+width: 100vw;
+}
+
+.heritage-container {
+  max-width: 90vw;
+  margin: 0 auto;
+}
+
+.heritage-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  justify-content: space-between;
+}
+
+.heritage-text {
+  flex: 1;
+  max-width: 1000px;
+}
+
+.heritage-title {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  margin-bottom: 20px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.gold-text {
+  color: var(--secondary-color);
+  position: relative;
+}
+
+.divider {
+  height: 2px;
+  width: 100px;
+  background: var(--secondary-color);
+  margin: 20px 0;
+  opacity: 0;
+  transform: scaleX(0);
+  animation: scaleIn 0.6s ease-out forwards;
+  animation-delay: 0.4s;
+}
+
+.heritage-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.8s ease-out forwards;
+  animation-delay: 0.6s;
+}
+
+.heritage-description:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.heritage-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.8s ease-out forwards;
+  animation-delay: 1s;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--secondary-color);
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #b3b0b0;
+}
+
+.heritage-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.watch-showcase {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.watch-circle {
+  width: 220px;
+  height: 220px;
+  border: 2px solid var(--secondary-color);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 
+    0 0 10px var(--secondary-color),
+    inset 0 0 0px var(--secondary-color);
+  animation: rotate 20s linear infinite;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: scaleIn 1s ease-out forwards, rotate 20s linear infinite;
+  animation-delay: 1.2s;
+}
+
+.watch-face {
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2a2a 0%, #1a1a1a 70%);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.watch-face::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--secondary-color);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Luxury details on watch face */
+.watch-face::after {
+  content: 'AURVÉN';
+  position: absolute;
+  top: 30px;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--secondary-color);
+  text-transform: uppercase;
+}
+
+/* Animation keyframes */
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover effects */
+.watch-circle:hover {
+  animation-duration: 40s; /* Slower rotation on hover */
+  box-shadow: 
+    0 0 10px var(--secondary-color),
+    inset 0 0 10px var(--secondary-color);
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+  .heritage-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  
+  .heritage-text {
+    max-width: 100%;
+    margin-bottom: 50px;
+  }
+  
+  .heritage-stats {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .heritage {
+    padding: 80px 20px;
+  }
+  
+  .heritage-title {
+    font-size: 2rem;
+    letter-spacing: 4px;
+  }
+  
+  .heritage-stats {
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .watch-showcase {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .watch-circle {
+    width: 180px;
+    height: 180px;
+  }
+  
+  .watch-face {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heritage {
+    padding: 60px 15px;
+  }
+  
+  .heritage-title {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+  }
+  
+  .heritage-description {
+    font-size: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .watch-showcase {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .watch-circle {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .watch-face {
+    width: 120px;
+    height: 120px;
+  }
+}
